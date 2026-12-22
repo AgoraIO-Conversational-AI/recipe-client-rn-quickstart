@@ -6,6 +6,8 @@ bundled, keyless Python backend and renders live transcript by **reusing the npm
 it consumes the same engine-agnostic toolkit the web recipes use, over two thin
 Agora **engine adapters**.
 
+> Looking for the V2 engine version? See the `v2` branch.
+
 ```
 recipe-client-rn-quickstart/
 ├── server/   # reused keyless Python/FastAPI backend (get_config, startAgent, stopAgent)
@@ -24,9 +26,9 @@ recipe-client-rn-quickstart/
     true, autoSubscribeAudio: true, clientRoleType: Broadcaster }`).
   - `RtmEngineAdapter` over [`agora-react-native-rtm`](https://www.npmjs.com/package/agora-react-native-rtm)
     (RTM 2.x) — implements the toolkit's `RTMEngine` and **carries the
-    transcript** (our agent uses `data_channel:"rtm"`). It translates each native
-    RTM `MessageEvent` into the `{ publisher, messageType, message }` shape the
-    toolkit reads.
+    transcript** (the agent publishes over RTM, which is always on in V3). It
+    translates each native RTM `MessageEvent` into the
+    `{ publisher, messageType, message }` shape the toolkit reads.
 - **Lifecycle:** `getConfig` → RTM `login` + RTC `join` → `AgoraVoiceAI.init` →
   **`subscribeMessage(channel)` BEFORE `startAgent`** → transcript upserted by
   `(turnId, type)` and rendered in a `FlatList` keyed by `` `${turnId}-${type}` ``.
